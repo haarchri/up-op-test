@@ -1,0 +1,28 @@
+apiVersion: ops.crossplane.io/v1alpha1
+kind: Operation
+metadata:
+  name: basic
+spec:
+  mode: Pipeline
+  pipeline:
+  - step: create-a-configmap
+    functionRef:
+      name: crossplane-contrib-function-dummy
+    input:
+      apiVersion: dummy.fn.crossplane.io/v1beta1
+      kind: Response
+      response:
+        desired:
+          resources:
+            configmap:
+              resource:
+                apiVersion: v1
+                kind: ConfigMap
+                metadata:
+                  namespace: default
+                  name: cool-map
+                data:
+                  coolData: "I'm cool!"
+        results:
+         - severity: SEVERITY_NORMAL
+           message: "I am doing an operate!"
